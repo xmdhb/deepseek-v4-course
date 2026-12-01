@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-01",
+  "hashing": "UTF-8 source text, CRLF normalized to LF",
+  "upstreams": [
+    {
+      "name": "deepseek-ai/DeepSeek-V4-Flash",
+      "kind": "huggingface",
+      "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+      "version": "public-preview-reference",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256_lf": "c4d714818a4d3333542edc7d38ea065825a0cf7aa8fea3605bbd1d1c18e4a610",
+          "lines": 240,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/README.md"
+        },
+        {
+          "path": "encoding/encoding_dsv4.py",
+          "sha256_lf": "bdbd57c132a1b3725042323d02b98b9d1df28e5f388f134399555d041f5055e0",
+          "lines": 744,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/encoding/encoding_dsv4.py"
+        },
+        {
+          "path": "encoding/test_encoding_dsv4.py",
+          "sha256_lf": "c2bc54c4c934f5c64096bd9c555efa7d1ddf179c1eff58f01ceb2dcd60adcf28",
+          "lines": 89,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/encoding/test_encoding_dsv4.py"
+        },
+        {
+          "path": "inference/README.md",
+          "sha256_lf": "b9fe8027f91f2160b46582b61eaaf7b9873b3da36ee9f98bc76a900e7c1fed94",
+          "lines": 26,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/README.md"
+        },
+        {
+          "path": "inference/config.json",
+          "sha256_lf": "6cc6f816ca73a8d38750194e330398e4f6955b4b45f674f7d29c96da14ccb733",
+          "lines": 35,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/config.json"
+        },
+        {
+          "path": "inference/generate.py",
+          "sha256_lf": "d4d443c0be8499b20ae5eaff0a623df02f47a8309be6feeba4eb4e0eeb5342c3",
+          "lines": 155,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/generate.py"
+        },
+        {
+          "path": "inference/model.py",
+          "sha256_lf": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+          "lines": 827,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py"
+        }
+      ]
+    },
+    {
+      "name": "deepseek-ai/DeepSeek-V4-Pro",
+      "kind": "huggingface",
+      "revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+      "version": "public-preview-reference",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256_lf": "c4d714818a4d3333542edc7d38ea065825a0cf7aa8fea3605bbd1d1c18e4a610",
+          "lines": 240,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/README.md"
+        },
+        {
+          "path": "encoding/test_encoding_dsv4.py",
+          "sha256_lf": "c2bc54c4c934f5c64096bd9c555efa7d1ddf179c1eff58f01ceb2dcd60adcf28",
+          "lines": 89,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/encoding/test_encoding_dsv4.py"
+        },
+        {
+          "path": "inference/config.json",
+          "sha256_lf": "a6aded1806a2dbacbbab89bae2380d0422a6d0dcc55c946b421c7f5e06ef6094",
+          "lines": 35,
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/config.json"
+        }
+      ]
+    }
+  ]
+}

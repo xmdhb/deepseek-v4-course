@@ -1,0 +1,28 @@
+[project]
+site_name = "DeepSeek-V4 源码课程"
+site_description = "基于固定源码提交的中文课程，沿输入、处理、输出和去向理解项目"
+nav = [{"课程首页" = "index.md"},{"整体架构" = "architecture.md"},{"关键对象" = "objects.md"},{"核心流程" = [{"从文本到下一个 token" = "generation.md"},{"从隐藏状态到词表分数" = "model.md"}]},{"版本与证据" = "sources.md"},{"验证与维护" = "maintenance.md"}]
+extra_css = ["assets/course.css"]
+extra_javascript = ["assets/course.js", "assets/explorer.js"]
+
+[project.theme]
+language = "zh"
+font = false
+features = ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy"]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "teal"
+toggle = { icon = "lucide/moon", name = "切换深色模式" }
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "indigo"
+accent = "teal"
+toggle = { icon = "lucide/sun", name = "切换浅色模式" }
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.pymdownx.superfences]
