@@ -100,6 +100,46 @@ window.COURSE_FLOW = {
       "next": "未结束则回到本次切片的模型前向；结束则返回补全。",
       "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/generate.py#L58",
       "sourceLabel": "inference/generate.py:58"
+    },
+    "attn_inputs": {
+      "name": "准备查询与窗口",
+      "description": "本路径展开 ratio=4 的注意力内部，采用首次 10 个 token 的示意。",
+      "input": "当前隐藏状态 x、start_pos=0、该层配置。",
+      "process": "投影 q/qr 与当前 KV，做位置处理，生成窗口下标；预填充 offset 取当前 KV 长度。",
+      "output": "查询、当前 KV、窗口下标和压缩区 offset。",
+      "next": "将 x、qr 与 offset 交给 Indexer。",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py#L495",
+      "sourceLabel": "inference/model.py:495"
+    },
+    "indexer": {
+      "name": "索引压缩位置",
+      "description": "Indexer 使用自己的较低维压缩缓存进行评分。",
+      "input": "x、qr、start_pos、offset。",
+      "process": "更新索引缓存，计算并汇集压缩位置分数，按因果范围与 index_topk 选位置；无效位置为 -1。",
+      "output": "加 offset 后可用于主注意力的压缩位置下标。",
+      "next": "Attention 拼接窗口下标，并准备主压缩表示。",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py#L402",
+      "sourceLabel": "inference/model.py:402"
+    },
+    "compressor": {
+      "name": "形成主压缩表示",
+      "description": "主注意力 Compressor 与 Indexer 的 Compressor 是两个对象。",
+      "input": "x、ratio=4、主注意力压缩缓存视图。",
+      "process": "10 个位置的前 8 个形成两组；余下 2 个和 overlap 所需状态留存，完整组加权汇总后写缓存。",
+      "output": "两个完整压缩位置；不足一组的状态保留待后续 token。",
+      "next": "预填充时把压缩表示与当前 KV 拼在一起，交给 sparse_attn。",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py#L316",
+      "sourceLabel": "inference/model.py:316"
+    },
+    "sparse": {
+      "name": "按下标计算注意力",
+      "description": "表示与下标在这里合用。",
+      "input": "q、当前及压缩 KV、窗口与压缩位置下标。",
+      "process": "sparse_attn 按索引处理选中位置，随后执行位置处理和输出投影。",
+      "output": "返回当前 Block 的注意力向量。",
+      "next": "回到 HC，再进入 MoE 与后续层。",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py#L517",
+      "sourceLabel": "inference/model.py:517"
     }
   },
   "scenarios": [
@@ -133,6 +173,16 @@ window.COURSE_FLOW = {
         "stop"
       ],
       "end": "argmax 路径仍受 prompt_mask、EOS 与长度条件约束。"
+    },
+    {
+      "label": "展开 ratio=4 的缓存与索引",
+      "steps": [
+        "attn_inputs",
+        "indexer",
+        "compressor",
+        "sparse"
+      ],
+      "end": "返回 Block 的 HC 回接；之后仍有 MoE、后续层和词表头，尚不是生成的回复。"
     }
   ],
   "quiz": {

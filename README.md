@@ -25,7 +25,9 @@ Linux 的对应可执行文件位于 .venv/bin/。GitHub Actions 已使用相同
 
 ## 发布
 
-确认 GitHub owner 与仓库名，再创建或连接独立仓库。Settings → Pages → Source 选择 GitHub Actions，推送默认分支。工作流从 configure-pages 取得正确 site_url，构建 site/，上传 Pages artifact 并部署。没有预填未经确认的账号。
+课程仓库：[deepseek-v4-course](https://github.com/xmdhb/deepseek-v4-course)；[在线课程](https://xmdhb.github.io/deepseek-v4-course/)；[构建与部署记录](https://github.com/xmdhb/deepseek-v4-course/actions)。
+
+仓库已创建，Pages Source 已设为 GitHub Actions。推送 main 会构建并部署；请以 Actions 中最新运行结果判断对应提交的发布状态。工作流从 configure-pages 取得 site_url，构建 site/，上传 Pages artifact 并部署。
 
 详见 docs/maintenance.md。当前实际验证范围及尚未运行项也在该页，不能把构建成功理解成上游项目端到端验证。
 

@@ -30,4 +30,4 @@ MoE 把 [B,S,D] 摊成 token 行。Gate 先由隐藏状态计算所有路由专�
 
 ## 下一批深入什么
 
-先逐行读 Compressor 的 overlap 与边界条件，再读 Indexer 的候选构造和 top-k；之后对照 kernel.py 的 sparse_attn 与 hc_split_sinkhorn，最后单列 MTPBlock 的输入输出与调用入口。只有完成这些阅读或实测后，才扩展到核函数、完整并行行为和性能判断。
+Compressor 的 overlap、边界和 Indexer 的候选构造已在[压缩缓存与索引](compressed-cache.md)展开；接着应对照 kernel.py 的 sparse_attn 与 hc_split_sinkhorn，最后单列 MTPBlock 的输入输出与调用入口。只有完成这些阅读或实测后，才扩展到核函数、完整并行行为和性能判断。

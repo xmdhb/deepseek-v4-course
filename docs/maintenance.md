@@ -22,7 +22,7 @@ python -X utf8 encoding/test_encoding_dsv4.py
 
 Edge 浏览器已检查三个首页、DSH 搜索到具体章节及深色主题、DSH 过滤分支、V4 argmax 分支、Kubernetes 无可行节点分支与各自练习反馈。有效 CSS 宽度 300 的 V4/Kubernetes 首页、394 的 DSH 对象表格均未出现根页面横向溢出。模块切换后的键盘焦点与 Tab 连续导航已复查。
 
-GitHub Actions 的远端运行与 Pages 部署尚未执行；本地构建和浏览器检查不证明远端权限或部署已成功。
+本页记录本地与源码行为的验证范围。[GitHub Actions](https://github.com/xmdhb/deepseek-v4-course/actions) 单独记录每次远端构建与部署；本地检查通过不能代替对应提交的部署成功。
 
 ## 在独立仓库里本地使用
 
@@ -49,7 +49,7 @@ python -m venv .venv
 
 configure-pages 提供真实 base_url 后，scripts/configure_pages.py 写入本次 CI 的 site_url，适配项目仓库子路径；没有账号时不会预填某个截图账号或伪造线上地址。工作流使用 contents:read 构建和 pages:write、id-token:write 部署，不要求手填个人令牌。
 
-目前发布账号与目标仓库等待用户指定，本机 GitHub CLI 尚未登录。工作流配置已准备不代表远端已发布。
+[课程仓库](https://github.com/xmdhb/deepseek-v4-course) 已创建，Pages Source 已保存为 GitHub Actions；目标站点地址为 [在线课程](https://xmdhb.github.io/deepseek-v4-course/)。用实际 Git 推送和 Actions 结果核对发布进度，无需在仓库中保存个人令牌。
 
 ## 持续更新的规则
 

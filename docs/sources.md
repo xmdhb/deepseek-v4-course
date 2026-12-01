@@ -26,7 +26,7 @@
 - 两份 inference/config.json：Pro 与 Flash 的结构配置对照。
 - encoding/encoding_dsv4.py 和官方测试：encode_messages 与 parse_message_from_completion_text 的交接与样例。
 
-Compressor、Indexer 与 kernel.py 已保存并定位调用，尚未逐行讲解全部分支；MTPBlock 已定位，但不把其存在解释成普通生成入口已启用它。
+第 4 轮已展开 Compressor 的预填充/增量状态、overlap、Indexer 的独立缓存和因果 top-k。kernel.py 已保存并定位调用，仍未逐行讲解；MTPBlock 已定位，但不把其存在解释成普通生成入口已启用它。
 
 ## 相同文件的核对
 
